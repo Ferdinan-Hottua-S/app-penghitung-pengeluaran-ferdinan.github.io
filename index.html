@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catat Pengeluaran</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <h1>💰 Catat Pengeluaran Kamu</h1>
+
+  <!-- buat ngitung total pengeluaran -->
+  <div id="saldo-box">
+    <p>Total Pengeluaran</p>
+    <h2 id="saldo">Rp 0</h2>
+  </div>
+
+  <!-- lingkaran -->
+  <div id="chart-box">
+    <canvas id="grafik"></canvas>
+    <p id="chart-kosong">Belum ada pengeluaran </p>
+  </div>
+
+  <!-- buat masukin data -->
+  <div id="form-box">
+    <h3>Tambah Pengeluaran</h3>
+
+    <label for="inp-nama">Nama Barang</label>
+    <input type="text" id="inp-nama" placeholder="Contoh: Nasi goreng" />
+
+    <label for="inp-jumlah">Jumlah (Rp)</label>
+    <input type="number" id="inp-jumlah" placeholder="Contoh: 25000" min="1" />
+
+    <label for="inp-kategori">Kategori</label>
+    <select id="inp-kategori">
+      <option value="">-- Pilih Kategori --</option>
+      <option value="Makanan">Makanan</option>
+      <option value="Transportasi">Transportasi</option>
+      <option value="Hiburan">Hiburan</option>
+    </select>
+
+    <p id="pesan-error" class="error"></p>
+
+    <button id="btn-tambah">+ Tambah</button>
+  </div>
+
+  <!--buat daftar transaksinya -->
+  <div id="list-box">
+    <h3>Riwayat Transaksi</h3>
+    <ul id="daftar"></ul>
+    <p id="list-kosong">Belum ada transaksi.</p>
+  </div>
+
+</body>
+</html>
